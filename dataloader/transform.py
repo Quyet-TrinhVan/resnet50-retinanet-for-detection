@@ -1,6 +1,7 @@
 import random
 import torch
 import torchvision.transforms.functional as F
+from config.config import IMAGE_SIZE
 
 
 # =========================
@@ -20,7 +21,7 @@ class Compose:
 # Resize
 # =========================
 class Resize:
-    def __init__(self, size=512):
+    def __init__(self, size=IMAGE_SIZE):
         self.size = size
 
     def __call__(self, image, boxes, labels):
@@ -87,7 +88,7 @@ class ToTensorNormalize:
 # =========================
 # Build transform
 # =========================
-def build_transform(train=True, size=512):
+def build_transform(train=True, size=IMAGE_SIZE):
     if train:
         return Compose([
             Resize(size),
